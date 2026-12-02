@@ -1,0 +1,10 @@
+### Create a new todo
+POST http://localhost:8080/api/todos
+Content-Type: application/json
+
+{
+  "Text": "New todo task"
+}
+
+### Get all todos
+GET http://localhost:8080/api/todos

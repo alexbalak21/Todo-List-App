@@ -18,6 +18,10 @@ public class Todo {
 
     public Todo() {};
 
+    public Todo(String text){
+        this.text = text;
+    }
+
     public Todo(boolean completed, String text, long id) {
         this.completed = completed;
         this.text = text;

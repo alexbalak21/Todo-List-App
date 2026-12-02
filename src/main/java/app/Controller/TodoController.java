@@ -1,13 +1,14 @@
 package app.Controller;
 
+import app.Dto.TodoRequest;
 import app.Model.Todo;
 import app.Repository.TodoRepository;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
+@RequestMapping("api/todos")
 public class TodoController {
 
     private final TodoRepository todoRepository;
@@ -16,9 +17,16 @@ public class TodoController {
         this.todoRepository = todoRepository;
     }
 
-    @GetMapping("api/todos/")
+    @GetMapping
     public List<Todo> getAll(){
         return todoRepository.findAll();
+    }
+
+    @PostMapping
+    public Todo postTodo(@RequestBody TodoRequest request){
+        Todo todo = new Todo(request.text());
+        return todoRepository.save(todo);
+
     }
 
 }
