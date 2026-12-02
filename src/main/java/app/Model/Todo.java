@@ -1,4 +1,4 @@
-package app.model;
+package app.Model;
 
 import jakarta.persistence.*;
 
@@ -13,7 +13,7 @@ public class Todo {
     @Column(nullable = false)
     private String text;
 
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "boolean default false")
     private boolean completed = false;
 
     public Todo() {};
