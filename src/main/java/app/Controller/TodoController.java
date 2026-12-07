@@ -1,5 +1,6 @@
 package app.Controller;
 
+import app.Dto.PatchTodoRequest;
 import app.Dto.TodoRequest;
 import app.Dto.UpdateTodoRequest;
 import app.Model.Todo;
@@ -34,8 +35,13 @@ public class TodoController {
         Todo todo = todoRepository.findById(id).orElseThrow(() -> new RuntimeException("Todo not found with this id: " + id));
         todo.setText(request.text());
         todo.setCompleted(request.completed());
-
         return  todoRepository.save(todo);
     }
 
+    @PatchMapping("/{id}")
+    public Todo patchTodo(@PathVariable long id, @RequestBody PatchTodoRequest request){
+        Todo todo = todoRepository.findById(id).orElseThrow(() -> new RuntimeException("Todo not found with this id: " + id));
+        todo.setCompleted(request.completed());
+        return todoRepository.save(todo);
+    }
 }

@@ -17,3 +17,12 @@ Content-Type: application/json
   "text": "updated todo 2",
   "completed": true
 }
+
+
+### PATCH Todo
+PATCH  http://localhost:8080/api/todos/2
+Content-Type: application/json
+
+{
+  "completed": false
+}
