@@ -1,10 +1,19 @@
+### Get all todos
+GET http://localhost:8080/api/todos
+
 ### Create a new todo
 POST http://localhost:8080/api/todos
 Content-Type: application/json
 
 {
-  "Text": "New todo task"
+  "text": "New todo task"
 }
 
-### Get all todos
-GET http://localhost:8080/api/todos
+### PUT Todo
+PUT http://localhost:8080/api/todos/2
+Content-Type: application/json
+
+{
+  "text": "updated todo 2",
+  "completed": true
+}

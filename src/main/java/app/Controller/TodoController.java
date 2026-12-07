@@ -1,6 +1,7 @@
 package app.Controller;
 
 import app.Dto.TodoRequest;
+import app.Dto.UpdateTodoRequest;
 import app.Model.Todo;
 import app.Repository.TodoRepository;
 import org.springframework.web.bind.annotation.*;
@@ -26,7 +27,15 @@ public class TodoController {
     public Todo postTodo(@RequestBody TodoRequest request){
         Todo todo = new Todo(request.text());
         return todoRepository.save(todo);
+    }
 
+    @PutMapping("/{id}")
+    public Todo updateTodo(@PathVariable long id, @RequestBody UpdateTodoRequest request){
+        Todo todo = todoRepository.findById(id).orElseThrow(() -> new RuntimeException("Todo not found with this id: " + id));
+        todo.setText(request.text());
+        todo.setCompleted(request.completed());
+
+        return  todoRepository.save(todo);
     }
 
 }
